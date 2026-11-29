@@ -79,8 +79,13 @@ public sealed class AlertsComponentTests : GameTest
                         return found;
                 }
 
-                return null;
-            }
+                // we should be seeing 3 alerts - our health, and the 2 debug alerts, in a specific order.
+                Assert.That(clientAlertsUI.AlertContainer.ChildCount, Is.GreaterThanOrEqualTo(3));
+                var alertControls = clientAlertsUI.AlertContainer.Children.Select(c => (AlertControl) c);
+                var alertIDs = alertControls.Select(ac => ac.Alert.ID).ToArray();
+                var expectedIDs = new[] { "HeartRate", "Debug1", "Debug2" }; // Offbrand
+                Assert.That(alertIDs, Is.SupersetOf(expectedIDs));
+            });
 
             // we should be seeing 3 alerts - our health, and the 2 debug alerts, in a specific order.
             Assert.That(clientAlertsUI.AlertContainer.ChildCount, Is.GreaterThanOrEqualTo(3));
@@ -95,16 +100,15 @@ public sealed class AlertsComponentTests : GameTest
             _sAlertsSystem.ClearAlert(playerUid, Debug1);
         });
 
-        await RunTicksSync(5);
-
-        await Client.WaitAssertion(() =>
-        {
-            // we should be seeing 2 alerts now because one was cleared
-            Assert.That(clientAlertsUI.AlertContainer.ChildCount, Is.GreaterThanOrEqualTo(2));
-            var alertControls = clientAlertsUI.AlertContainer.Children.Select(c => (AlertControl)c);
-            var alertIDs = alertControls.Select(ac => ac.Alert.ID).ToArray();
-            var expectedIDs = new[] { HumanHealth, Debug2 };
-            Assert.That(alertIDs, Is.SupersetOf(expectedIDs));
-        });
+            await client.WaitAssertion(() =>
+            {
+                // we should be seeing 2 alerts now because one was cleared
+                Assert.That(clientAlertsUI.AlertContainer.ChildCount, Is.GreaterThanOrEqualTo(2));
+                var alertControls = clientAlertsUI.AlertContainer.Children.Select(c => (AlertControl) c);
+                var alertIDs = alertControls.Select(ac => ac.Alert.ID).ToArray();
+                var expectedIDs = new[] { "HeartRate", "Debug2" }; // Offbrand
+                Assert.That(alertIDs, Is.SupersetOf(expectedIDs));
+            });
+        }
     }
 }

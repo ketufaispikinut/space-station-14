@@ -110,8 +110,7 @@
     coldDamageThreshold: 213
   - type: GuideHelp
     guides:
-    - Cryogenics
-  - type: AmbientMusicMarkerMedical
+    - OffbrandCryostasis # Offbrand
 
 - type: entity
   parent: SolutionSmall

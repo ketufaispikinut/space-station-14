@@ -302,6 +302,117 @@ public sealed class EntityTest : GameTest
                     $"Server count was {count}.\n" +
                     BuildDiffString(clientEntities, GetEntitySet(CEntMan, cAudioQuery), CEntMan));
             }
+            if (removedEnts.Any())
+                sb.AppendLine("Listing removed entities:");
+            foreach (var removedEnt in removedEnts)
+            {
+                sb.AppendLine("\t" + entMan.ToPrettyString(removedEnt));
+            }
+            return sb.ToString();
+        }
+
+        private static bool HasRequiredDataField(Component component)
+        {
+            foreach (var field in component.GetType().GetFields())
+            {
+                foreach (var attribute in field.GetCustomAttributes(true))
+                {
+                    if (attribute is not DataFieldAttribute dataField)
+                        continue;
+
+                    if (dataField.Required)
+                        return true;
+                }
+            }
+            foreach (var property in component.GetType().GetProperties())
+            {
+                foreach (var attribute in property.GetCustomAttributes(true))
+                {
+                    if (attribute is not DataFieldAttribute dataField)
+                        continue;
+
+                    if (dataField.Required)
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        [Test]
+        public async Task AllComponentsOneToOneDeleteTest()
+        {
+            var skipComponents = new[]
+            {
+                "DebugExceptionOnAdd", // Debug components that explicitly throw exceptions
+                "DebugExceptionExposeData",
+                "DebugExceptionInitialize",
+                "DebugExceptionStartup",
+                "GridFill",
+                "RoomFill",
+                "Map", // We aren't testing a map entity in this test
+                "MapGrid",
+                "Broadphase",
+                "StationData", // errors when removed mid-round
+                "StationJobs",
+                "Actor", // We aren't testing actor components, those need their player session set.
+                "BiomeSelection", // Whaddya know, requires config.
+                "ActivatableUI", // Requires enum key
+                "Woundable", // Offbrand - we're not doing this on its own
+            };
+
+            var pair = Pair;
+            var server = pair.Server;
+            var entityManager = server.ResolveDependency<IEntityManager>();
+            var componentFactory = server.ResolveDependency<IComponentFactory>();
+            var logmill = server.ResolveDependency<ILogManager>().GetSawmill("EntityTest");
+
+            await pair.CreateTestMap();
+            await server.WaitRunTicks(5);
+            var testLocation = pair.TestMap.GridCoords;
+
+            await server.WaitAssertion(() =>
+            {
+                Assert.Multiple(() =>
+                {
+
+                    foreach (var type in componentFactory.AllRegisteredTypes)
+                    {
+                        var component = (Component)componentFactory.GetComponent(type);
+                        var name = componentFactory.GetComponentName(type);
+
+                        if (HasRequiredDataField(component))
+                            continue;
+
+                        // If this component is ignored
+                        if (skipComponents.Contains(name))
+                        {
+                            continue;
+                        }
+
+                        var entity = entityManager.SpawnEntity(null, testLocation);
+
+                        Assert.That(entityManager.GetComponent<MetaDataComponent>(entity).EntityInitialized);
+
+                        // The component may already exist if it is a mandatory component
+                        // such as MetaData or Transform
+                        if (entityManager.HasComponent(entity, type))
+                        {
+                            entityManager.DeleteEntity(entity);
+                            continue;
+                        }
+
+                        logmill.Debug($"Adding component: {name}");
+
+                        Assert.DoesNotThrow(() =>
+                            {
+                                entityManager.AddComponent(entity, component);
+                            }, "Component '{0}' threw an exception.",
+                            name);
+
+                        entityManager.DeleteEntity(entity);
+                    }
+                });
+            });
         }
     }
 

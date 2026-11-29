@@ -18,35 +18,17 @@
   id: OrganBase
   name: organ
   abstract: true
-  parent: BaseItem
+  parent:
+  - BaseItem
+  - BaseSpeciesLayers # Offbrand - layers
   components:
   - type: Organ
 
 - type: entity
-  id: OrganBaseOrganic
-  name: organ
-  abstract: true
-  parent: [ OrganBase, SolutionFood, SolutionTiny ]
-  components:
-  - type: FlavorProfile
-    flavors:
-    - chicken # INTRODUCING OUR NEW EVERY-MEAT BURRITO, IT'S GOT EVERY MEAT!
-  - type: Edible
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: UncookedAnimalProteins
-        Quantity: 20
-  - type: Tag # I am nearing my limit of tolerance for TagComponent.
-    tags:
-    - Raw
-    - Meat
-
-- type: entity
   parent:
   - OrganBase
-  - OrganBaseParent
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableLarge # Offbrand
+  - OffbrandOrganWoundableTorso # Offbrand
   id: OrganBaseTorso
   name: torso
   abstract: true
@@ -73,8 +55,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseParent
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableHead # Offbrand
   id: OrganBaseHead
   name: head
   abstract: true
@@ -106,8 +88,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseParent
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableArmLeft # Offbrand
   id: OrganBaseArmLeft
   name: left arm
   abstract: true
@@ -128,8 +110,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseParent
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableArmRight # Offbrand
   id: OrganBaseArmRight
   name: right arm
   abstract: true
@@ -150,7 +132,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableHandLeft
   id: OrganBaseHandLeft
   name: left hand
   abstract: true
@@ -175,7 +158,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableHandRight
   id: OrganBaseHandRight
   name: right hand
   abstract: true
@@ -200,8 +184,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseParent
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableLegLeft
   id: OrganBaseLegLeft
   name: left leg
   abstract: true
@@ -222,8 +206,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseParent
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableLegRight
   id: OrganBaseLegRight
   name: right leg
   abstract: true
@@ -244,7 +228,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableFootLeft
   id: OrganBaseFootLeft
   name: left foot
   abstract: true
@@ -265,7 +250,8 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableFootRight
   id: OrganBaseFootRight
   name: right foot
   abstract: true
@@ -286,7 +272,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseBrain
   id: OrganBaseBrain
   name: brain
   abstract: true
@@ -321,7 +307,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseEyes
   id: OrganBaseEyes
   name: eyes
   abstract: true
@@ -347,7 +333,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseTongue
   id: OrganBaseTongue
   name: tongue
   abstract: true
@@ -362,7 +348,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseAppendix
   id: OrganBaseAppendix
   name: appendix
   abstract: true
@@ -377,7 +363,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseEars
   id: OrganBaseEars
   name: ears
   abstract: true
@@ -392,7 +378,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseLungs
   id: OrganBaseLungs
   name: lungs
   abstract: true
@@ -427,7 +413,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseHeart
   id: OrganBaseHeart
   name: heart
   abstract: true
@@ -445,7 +431,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseStomach
   id: OrganBaseStomach
   name: stomach
   abstract: true
@@ -479,7 +465,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseLiver
   id: OrganBaseLiver
   name: liver
   abstract: true
@@ -499,7 +485,7 @@
 - type: entity
   parent:
   - OrganBase
-  - OrganBaseChildInternal
+  - OffbrandOrganBaseKidneys
   id: OrganBaseKidneys
   name: kidneys
   abstract: true

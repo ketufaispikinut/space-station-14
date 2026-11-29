@@ -102,12 +102,20 @@ public sealed class SuicideCommandTests : GameTest
     /// This should only deal as much damage as necessary to get to the dead threshold.
     /// </summary>
     [Test]
-    [Description("Tests that the suicide command will only deal as much damage to a player as will kill them.")]
+    [Explicit] // Offbrand
     public async Task TestSuicideWhileDamaged()
     {
-        var player = ServerSession!.AttachedEntity!.Value;
-        var mind = _sMindSystem.GetMind(player);
-        Assume.That(mind, Is.Not.Null);
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+        {
+            Connected = true,
+            Dirty = true,
+            DummyTicker = false
+        });
+        var server = pair.Server;
+        var consoleHost = server.ResolveDependency<IConsoleHost>();
+        var entManager = server.ResolveDependency<IEntityManager>();
+        var playerMan = server.ResolveDependency<IPlayerManager>();
+        var protoMan = server.ResolveDependency<IPrototypeManager>();
 
         var mindComponent = SComp<MindComponent>(mind.Value);
         var mobStateComp = SComp<MobStateComponent>(player);
@@ -173,7 +181,11 @@ public sealed class SuicideCommandTests : GameTest
     /// Run the suicide command while the player is holding an execution-capable weapon
     /// </summary>
     [Test]
+<<<<<<< HEAD
     [Description("Tests that the suicide command executes a player when they're holding an execution-capable weapon with slash damage.")]
+=======
+    [Explicit] // Offbrand
+>>>>>>> 518aefe1d04c017c671c23a6a696c725c54052f8
     public async Task TestSuicideByHeldItem()
     {
         // We need to know the player and whether they can be hurt, killed, and whether they have a mind
@@ -224,7 +236,11 @@ public sealed class SuicideCommandTests : GameTest
     /// with damage spread between slash and blunt
     /// </summary>
     [Test]
+<<<<<<< HEAD
     [Description("Tests that the suicide command executes a player when they're holding an execution-capable weapon with slash & blunt damage.")]
+=======
+    [Explicit] // Offbrand
+>>>>>>> 518aefe1d04c017c671c23a6a696c725c54052f8
     public async Task TestSuicideByHeldItemSpreadDamage()
     {
         var player = ServerSession!.AttachedEntity!.Value;

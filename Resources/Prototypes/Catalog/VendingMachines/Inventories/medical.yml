@@ -1,43 +1,32 @@
 - type: vendingMachineInventory
   id: NanoMedInventory
-  categories:
-  - name: vending-machine-category-medical-equipment
-    icon: { entity: HandheldHealthAnalyzer }
-    startingInventory:
-      HandheldHealthAnalyzer: 1
-      Gauze: 3
-      Brutepack: 3
-      Ointment: 3
-      Bloodpack: 3
-  - name: vending-machine-category-medicine
-    icon: { entity: ChemistryBottleEpinephrine }
-    startingInventory:
-      ChemistryBottleEpinephrine: 3
-      Syringe: 3
-      PillCanisterTricordrazine: 2
-    contrabandInventory:
-      PillCanisterRandom: 1
+  startingInventory:
+    HandheldHealthAnalyzer: 1
+    Gauze: 3
+    Brutepack: 3
+    Ointment: 3
+    ChemistryBottleParacetamol: 3 # Offbrand
+    ChemistryBottleEpinephrine: 3
+    Syringe: 3
+    PillCanisterTricordrazine: 2
+  contrabandInventory:
+    PillCanisterRandom: 1
 
 # All access version. Should reflect the stock of NanoMedInventory, but less powerful
 - type: vendingMachineInventory
   id: NanoMedCivilianWallInventory
-  categories:
-  - name: vending-machine-category-medical-equipment
-    icon: { entity: HandheldHealthAnalyzer }
-    startingInventory:
-      HandheldHealthAnalyzer: 1
-      Tourniquet: 3
-      Brutepack: 3
-      AloeCream: 3 # Currently just a reskin of Ointment but it's something
-      Bloodpack: 3
-  - name: vending-machine-category-medicine
-    icon: { entity: ChemistryBottleInaprovaline }
-    startingInventory:
-      ChemistryBottleInaprovaline: 3
-      Syringe: 3
-      PillTricordrazine: 10
-    contrabandInventory:
-      PillCanisterRandom: 1
+  startingInventory:
+    HandheldHealthAnalyzer: 1
+    Tourniquet: 3
+    Brutepack: 3
+    AloeCream: 3 # Currently just a reskin of Ointment but it's something
+    Bloodpack: 3
+    ChemistryBottleInaprovaline: 3
+    ChemistryBottleParacetamol: 3 # Offbrand
+    Syringe: 3
+    PillTricordrazine: 10
+  contrabandInventory:
+    PillCanisterRandom: 1
 
 # Core medical supply vendor
 - type: vendingMachineInventory

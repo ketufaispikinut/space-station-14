@@ -1,4 +1,6 @@
-using System.Linq;
+﻿using System.Linq;
+using Content.Shared._Offbrand.IV; // Offbrand - IV ripping
+using Content.Shared.Ghost;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
@@ -33,9 +35,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedJointSystem _joints = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private IVSystem _iv = default!; // Offbrand - IV ripping
 
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
@@ -124,7 +124,9 @@ public abstract partial class SharedPortalSystem : EntitySystem
             return;
         }
 
-        if (TryComp<LinkedEntityComponent>(ent, out var link) && link.LinkedEntities.Count != 0)
+        _iv.RipOutIV(subject); // Offbrand - IV ripping
+
+        if (TryComp<LinkedEntityComponent>(ent, out var link))
         {
             // check prediction
             if (_netMan.IsClient && !CanPredictTeleport((ent, link)))

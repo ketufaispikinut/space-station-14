@@ -42,9 +42,59 @@ public sealed class ConstructionPrototypeTest : GameTest
                 if (construction.DeconstructionNode is not { } target)
                     continue;
 
-                Assert.That(graph.Nodes.ContainsKey(target),
-                    $"Invalid deconstruction node \"{target}\" on graph \"{graph.ID}\" for construction entity \"{proto.ID}\"!");
-            }
+                    Assert.That(graph.Nodes.ContainsKey(target),
+                        $"Invalid deconstruction node \"{target}\" on graph \"{graph.ID}\" for construction entity \"{proto.ID}\"!");
+                }
+            });
+        }
+
+        [Test]
+        [TestOf(typeof(ConstructionPrototype))]
+        [TestCaseSource(nameof(_constructions))]
+        [Description("Tests that a given construction prototype has a valid starting and target node, and a valid path between them.")]
+        public async Task ConstructionFormsValidGraph(string protoKey)
+        {
+            var pair = Pair;
+            var server = pair.Server;
+
+            var protoMan = server.ResolveDependency<IPrototypeManager>();
+            var entMan = server.ResolveDependency<IEntityManager>();
+
+            await server.WaitAssertion(() =>
+            {
+                var proto = protoMan.Index<ConstructionPrototype>(protoKey);
+                var start = proto.StartNode;
+                var target = proto.TargetNode;
+                var graph = protoMan.Index(proto.Graph);
+
+                // Begin Offbrand
+                if (proto.Type == ConstructionType.NodeToNode)
+                    return;
+                // End Offbrand
+
+                using (Assert.EnterMultipleScope())
+                {
+                    Assert.That(graph.Nodes.ContainsKey(start),
+                        $"Found no startNode \"{start}\" on graph \"{graph.ID}\"!");
+                    Assert.That(graph.Nodes.ContainsKey(target),
+                        $"Found no targetNode \"{target}\" on graph \"{graph.ID}\"!");
+                }
+
+#pragma warning disable NUnit2045 // Interdependent assertions.
+                Assert.That(graph.TryPath(start, target, out var path),
+                    $"Unable to find path from \"{start}\" to \"{target}\" on graph \"{graph.ID}\"");
+                Assert.That(path, Has.Length.GreaterThanOrEqualTo(1),
+                    $"Unable to find path from \"{start}\" to \"{target}\" on graph \"{graph.ID}\".");
+                var next = path![0];
+                var nextId = next.Entity.GetId(null, null, new(entMan));
+                Assert.That(nextId, Is.Not.Null,
+                    $"The next node ({next.Name}) in the path from the start node ({start}) to the target node ({target}) must specify an entity! Graph: {graph.ID}");
+                Assert.That(protoMan.TryIndex(nextId, out EntityPrototype entity),
+                    $"The next node ({next.Name}) in the path from the start node ({start}) to the target node ({target}) specified an invalid entity prototype ({nextId} [{next.Entity}])");
+                Assert.That(entity!.Components.ContainsKey("Construction"),
+                    $"The next node ({next.Name}) in the path from the start node ({start}) to the target node ({target}) specified an entity prototype ({next.Entity}) without a ConstructionComponent.");
+#pragma warning restore NUnit2045
+            });
         }
     }
 
