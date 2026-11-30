@@ -71,6 +71,9 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         return ent.Comp.CurrentThresholdState == ent.Comp.Thresholds.Last().Value;
     }
+    /*
+    scar is a stinky maint
+    https://forum.spacestation14.com/t/fix-mobstate-ling-bug-45477/28268
 
     private void OnUpdateMobState(Entity<ShockThresholdsComponent> ent, ref UpdateMobStateEvent args)
     {
@@ -79,4 +82,5 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
         var overlays = new PotentiallyUpdateDamageOverlayEvent(ent);
         RaiseLocalEvent(ent, ref overlays, true);
     }
+    */
 }

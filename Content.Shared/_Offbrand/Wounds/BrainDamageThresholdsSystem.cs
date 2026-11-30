@@ -105,11 +105,13 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
         RaiseLocalEvent(ent, ref overlays, true);
     }
 
+    /*
+    CURSE YOU SCAR CURSE YOU!!!! https://forum.spacestation14.com/t/fix-mobstate-ling-bug-45477/28268
     private void OnUpdateMobState(Entity<BrainDamageThresholdsComponent> ent, ref UpdateMobStateEvent args)
     {
         args.State = ThresholdHelpers.Max(ent.Comp.CurrentState, args.State);
 
         var overlays = new PotentiallyUpdateDamageOverlayEvent(ent);
         RaiseLocalEvent(ent, ref overlays, true);
-    }
+    }*/
 }

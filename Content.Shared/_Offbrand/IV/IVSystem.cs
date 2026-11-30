@@ -26,7 +26,7 @@ public sealed partial class IVSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedJointSystem _joint = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -137,7 +137,7 @@ public sealed partial class IVSystem : EntitySystem
 
     private void TickIV(Entity<IVSourceComponent> source, Entity<IVTargetComponent, BloodstreamComponent> target)
     {
-        if (_itemSlots.GetItemOrNull(source, source.Comp.SlotName) is not { } contained)
+        if (_itemSlots.GetItemOrNull(source.Owner, source.Comp.SlotName) is not { } contained)
             return;
 
         if (!_solutionContainer.TryGetDrawableSolution(contained, out var solutionEntity, out var solution))

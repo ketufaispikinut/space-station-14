@@ -17,7 +17,7 @@ public sealed partial class PalpatableOrganSystem : EntitySystem
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private EntityQuery<ParentOrganComponent> _parentOrganQuery;
+    [Dependency] private EntityQuery<Body.ParentOrganComponent> _parentOrganQuery;
 
     public override void Initialize()
     {
@@ -77,7 +77,7 @@ public sealed partial class PalpatableOrganSystem : EntitySystem
         {
             foreach (var child in parent.Children)
             {
-                if (Exists(child) && HasComp<InternalChildOrganComponent>(child))
+                if (Exists(child) && HasComp<Body.InternalChildOrganComponent>(child))
                     RaiseLocalEvent(child, ref ev);
             }
         }
