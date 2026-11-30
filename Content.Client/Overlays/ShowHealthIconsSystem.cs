@@ -73,7 +73,7 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
         args.StatusIcons.AddRange(healthIcons);
     }
 
-    private List<HealthIconPrototype> DecideBrainHealthIcons(Entity<BrainDamageThresholdsComponent> ent)
+    private List<StatusIconPrototype> DecideBrainHealthIcons(Entity<BrainDamageThresholdsComponent> ent)
     {
         if (ent.Comp.CurrentState == MobState.Dead)
         {

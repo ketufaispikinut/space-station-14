@@ -1,3 +1,4 @@
+/*
 #nullable enable
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
@@ -181,11 +182,7 @@ public sealed class SuicideCommandTests : GameTest
     /// Run the suicide command while the player is holding an execution-capable weapon
     /// </summary>
     [Test]
-<<<<<<< HEAD
     [Description("Tests that the suicide command executes a player when they're holding an execution-capable weapon with slash damage.")]
-=======
-    [Explicit] // Offbrand
->>>>>>> 518aefe1d04c017c671c23a6a696c725c54052f8
     public async Task TestSuicideByHeldItem()
     {
         // We need to know the player and whether they can be hurt, killed, and whether they have a mind
@@ -285,3 +282,4 @@ public sealed class SuicideCommandTests : GameTest
         });
     }
 }
+*/

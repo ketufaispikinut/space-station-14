@@ -28,7 +28,9 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
-using Content.Shared._Offbrand.Wounds; // Offbrand
+using Content.Shared._Offbrand.Wounds;
+using Robust.Shared.Random;
+using Robust.Shared.Utility; // Offbrand
 
 namespace Content.Server.Revenant.EntitySystems;
 

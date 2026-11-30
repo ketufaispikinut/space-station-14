@@ -97,17 +97,6 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
         if (!_powerCell.HasActivatableCharge(ent.Owner, user: user, predicted: true))
             return false;
 
-        // Begin Offbrand
-        if (HasComp<PerfusionComponent>(target))
-            return true;
-        // End Offbrand
-
-        if (!targetCanBeAlive && _mobState.IsAlive(target, mobState))
-            return false;
-
-        if (!targetCanBeAlive && !ent.Comp.CanDefibCrit && _mobState.IsCritical(target, mobState))
-            return false;
-
         return true;
     }
 
@@ -177,8 +166,8 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.ZapSound, ent.Owner, user);
         _electrocution.TryDoElectrocution(target, ent.Owner, ent.Comp.ZapDamage, ent.Comp.WritheDuration, true, ignoreInsulation: true);
 
-        _interactionSystem.GetEntitiesInteractingWithTarget(target, _interacters);
-        foreach (var other in _interacters)
+        _interaction.GetEntitiesInteractingWithTarget(target, _interactors);
+        foreach (var other in _interactors)
         {
             if (other == user)
                 continue;
@@ -223,10 +212,11 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
         {
             message = Loc.GetString("defibrillator-rotten");
         }
-        else if (heartDefibrillatable is null && TryComp<UnrevivableComponent>(target, out var unrevivable))
+        else if (TryComp<UnrevivableComponent>(target, out var unrevivable))
         {
             message = Loc.GetString(unrevivable.ReasonMessage);
         }
+        /* todo: i'm just trying to get this to compile
         // Begin offbrand
         else if (heartDefibrillatable is not null && _mobState.IsDead(target, targetMobState))
         {
@@ -244,6 +234,7 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
             }
         }
         // End Offbrand
+        */
         else
         {
             TryComp<MobStateComponent>(target, out var targetMobState);

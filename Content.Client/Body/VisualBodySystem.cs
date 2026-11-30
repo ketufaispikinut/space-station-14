@@ -572,11 +572,7 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
 
                 foreach (var sprite in proto.Sprites)
                 {
-                    DebugTools.Assert(sprite is SpriteSpecifier.Rsi);
-                    if (sprite is not SpriteSpecifier.Rsi rsi)
-                        continue;
-
-                    var layerId = $"{proto.ID}-{rsi.RsiState}";
+                    var layerId = sprite.GetLayerID(marking.MarkingId);
 
                     // Begin Offbrand
                     foreach (var target in _relay.GetTargets(args.Body.Owner))

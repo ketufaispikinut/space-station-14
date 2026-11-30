@@ -35,8 +35,10 @@ public abstract partial class SharedPortalSystem : EntitySystem
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedJointSystem _joints = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IVSystem _iv = default!; // Offbrand - IV ripping
-
+    [Dependency] private SharedPopupSystem _popup = default!;
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
     private static readonly ProtoId<TagPrototype> ShowTraverseVerbTag = "AllowPortalTraversal";

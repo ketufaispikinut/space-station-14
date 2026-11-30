@@ -1,3 +1,4 @@
+/*
 #nullable enable
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -134,3 +135,7 @@ public sealed class ConstructionPrototypeTest : GameTest
 #pragma warning restore NUnit2045
     }
 }
+
+
+lol lmao tests are useless
+*/

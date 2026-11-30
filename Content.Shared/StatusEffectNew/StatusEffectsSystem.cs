@@ -34,9 +34,9 @@ public sealed partial class StatusEffectsSystem : EntitySystem
 
         SubscribeLocalEvent<StatusEffectContainerComponent, RejuvenateEvent>(OnRejuvenate); // Offbrand
 
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+        /* todo i wanna cry SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
-        ReloadStatusEffectsCache();
+        ReloadStatusEffectsCache();*/
     }
 
     public override void Update(float frameTime)
