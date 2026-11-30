@@ -34,8 +34,8 @@
       transmitFrequencyId: CrewMonitor
       receiveFrequencyId: SuitSensor
       autoConnect: false
-    - type: WirelessNetworkConnection
-      range: 500
+    #- type: WirelessNetworkConnection save me please
+    #  range: 500
     - type: StationLimitedNetwork
     - type: ApcPowerReceiver
       powerLoad: 200

@@ -17,7 +17,7 @@
   - BaseMobWoundable # Offbrand
   - BaseMobPain # Offbrand
   - BaseMobSurgery # Offbrand
-  id: BaseSpeciesMob
+  id: BaseSpeciesMobNoCrawl
   save: false
   components:
   - type: DamageVisuals
@@ -175,7 +175,7 @@
   - BaseMobBrain # Offbrand
   - BaseMobCryostasis # Offbrand
   - BaseMobLungDamage # Offbrand
-  id: BaseSpeciesMobOrganic
+  id: BaseSpeciesMobOrganicNoCrawl
   save: false
   components:
   - type: Satiation

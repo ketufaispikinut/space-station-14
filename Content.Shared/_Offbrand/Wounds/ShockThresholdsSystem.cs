@@ -19,7 +19,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         SubscribeLocalEvent<ShockThresholdsComponent, AfterShockChangeEvent>(OnAfterShockChange);
         SubscribeLocalEvent<ShockThresholdsComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<ShockThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
+        //SubscribeLocalEvent<ShockThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
     }
 
     private void OnShutdown(Entity<ShockThresholdsComponent> ent, ref ComponentShutdown args)
@@ -54,7 +54,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         ent.Comp.CurrentMobState = state;
         Dirty(ent);
-        _mobState.UpdateMobState(ent);
+        //_mobState.UpdateMobState(ent);
     }
 
     private void OnAfterShockChange(Entity<ShockThresholdsComponent> ent, ref AfterShockChangeEvent args)

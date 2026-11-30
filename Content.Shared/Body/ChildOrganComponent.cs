@@ -6,7 +6,6 @@ namespace Content.Shared.Body;
 /// An organ that can be a child to a parent organ within a body.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(OrganRelationSystem))]
 public sealed partial class ChildOrganComponent : Component
 {
     /// <summary>

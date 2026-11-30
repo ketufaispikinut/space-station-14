@@ -24,6 +24,10 @@
   components:
   - type: Organ
 
+- type: entity # offbrand - i am fucking crying lol
+  id: OrganBaseOrganic
+  abstract: true
+
 - type: entity
   parent:
   - OrganBase

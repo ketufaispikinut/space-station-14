@@ -14,7 +14,7 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BrainDamageThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
+        //SubscribeLocalEvent<BrainDamageThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
         SubscribeLocalEvent<BrainDamageThresholdsComponent, ComponentShutdown>(OnShutdown);
     }
 
@@ -26,6 +26,7 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
         if (ent.Comp.CurrentOxygenEffect is { } oEffect)
             _statusEffects.TryRemoveStatusEffect(ent, oEffect);
     }
+
 
     public void UpdateState(Entity<BrainDamageThresholdsComponent?> ent, Entity<DamageableOrganComponent, OxygenatableOrganComponent>? organ)
     {
@@ -54,7 +55,7 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
 
         ent.Comp.CurrentState = state;
         Dirty(ent);
-        _mobState.UpdateMobState(ent);
+        // _mobState.UpdateMobState(ent);
     }
 
     public void OnAfterBrainDamageChanged(Entity<BrainDamageThresholdsComponent?> ent, Entity<DamageableOrganComponent, OxygenatableOrganComponent> organ)

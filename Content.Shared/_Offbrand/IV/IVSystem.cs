@@ -160,7 +160,7 @@ public sealed partial class IVSystem : EntitySystem
 
     private void SetLock(Entity<IVSourceComponent> ent, bool locked)
     {
-        _itemSlots.SetLock(ent, ent.Comp.SlotName, locked);
+        _itemSlots.SetLock(ent.Owner, ent.Comp.SlotName, locked);
         _appearance.SetData(ent.Owner, IVSourceVisuals.HasTarget, locked);
     }
 
@@ -276,7 +276,7 @@ public sealed partial class IVSystem : EntitySystem
         if (!Resolve(source, ref source.Comp) || !Resolve(target, ref target.Comp) || source.Comp.IVTarget is not null || target.Comp.IVSource is not null)
             return;
 
-        if (_itemSlots.GetItemOrNull(source, source.Comp.SlotName) is not { } contained)
+        if (_itemSlots.GetItemOrNull(source.Owner, source.Comp.SlotName) is not { } contained)
         {
             _popup.PopupPredictedCursor(Loc.GetString(source.Comp.NoBagInserted), user);
             return;

@@ -29,6 +29,6 @@ public sealed partial class CryostasisFactorSystem : EntitySystem
         if (!TryComp<TemperatureComponent>(ent, out var temp))
             return;
 
-        args.Multiplier *= Math.Max(ent.Comp.TemperatureCoefficient * temp.Temperature + ent.Comp.TemperatureConstant, 1);
+        args.Multiply(Math.Max(ent.Comp.TemperatureCoefficient * temp.Temperature + ent.Comp.TemperatureConstant, 1));
     }
 }

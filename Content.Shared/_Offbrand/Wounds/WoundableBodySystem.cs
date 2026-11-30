@@ -6,6 +6,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Random.Helpers;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Timing;
+using Robust.Shared.Random;
 
 namespace Content.Shared._Offbrand.Wounds;
 
@@ -54,10 +55,10 @@ public sealed partial class WoundableBodySystem : OffbrandDamageSystem
         if (args.Damage.AnyPositive())
         {
             var seed = SharedRandomExtensions.HashCodeCombine((int)_timing.CurTick.Value, GetNetEntity(ent).Id);
-            var rand = new System.Random(seed);
+            var rand = new RobustRandom();
 
             var organs = _woundableOrgan.GetWoundableOrgans(ent);
-            var target = SharedRandomExtensions.Pick(organs, rand);
+            var target = SharedRandomExtensions.Pick(rand, organs);
 
             var organEvt = args with { Damage = DamageSpecifier.GetPositive(args.Damage) };
             RaiseLocalEvent(target, ref organEvt);

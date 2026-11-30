@@ -254,8 +254,9 @@
     Bloodstream:
       metabolismRate: 1
       effects:
-      - !type:SatiateThirst
-        factor: 3
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 4
         conditions:
         - !type:ReagentCondition
           reagent: SalineGlucose
