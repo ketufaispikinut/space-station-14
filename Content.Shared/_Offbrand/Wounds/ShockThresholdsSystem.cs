@@ -19,7 +19,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         SubscribeLocalEvent<ShockThresholdsComponent, AfterShockChangeEvent>(OnAfterShockChange);
         SubscribeLocalEvent<ShockThresholdsComponent, ComponentShutdown>(OnShutdown);
-        //SubscribeLocalEvent<ShockThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
+        SubscribeLocalEvent<ShockThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
     }
 
     private void OnShutdown(Entity<ShockThresholdsComponent> ent, ref ComponentShutdown args)
@@ -54,7 +54,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         ent.Comp.CurrentMobState = state;
         Dirty(ent);
-        //_mobState.UpdateMobState(ent);
+        _mobState.UpdateMobState(ent);
     }
 
     private void OnAfterShockChange(Entity<ShockThresholdsComponent> ent, ref AfterShockChangeEvent args)
@@ -71,9 +71,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         return ent.Comp.CurrentThresholdState == ent.Comp.Thresholds.Last().Value;
     }
-    /*
-    scar is a stinky maint
-    https://forum.spacestation14.com/t/fix-mobstate-ling-bug-45477/28268
+
 
     private void OnUpdateMobState(Entity<ShockThresholdsComponent> ent, ref UpdateMobStateEvent args)
     {
@@ -82,5 +80,5 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
         var overlays = new PotentiallyUpdateDamageOverlayEvent(ent);
         RaiseLocalEvent(ent, ref overlays, true);
     }
-    */
+
 }

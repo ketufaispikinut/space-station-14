@@ -14,7 +14,7 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
     {
         base.Initialize();
 
-        //SubscribeLocalEvent<BrainDamageThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
+        SubscribeLocalEvent<BrainDamageThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
         SubscribeLocalEvent<BrainDamageThresholdsComponent, ComponentShutdown>(OnShutdown);
     }
 
@@ -55,7 +55,7 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
 
         ent.Comp.CurrentState = state;
         Dirty(ent);
-        // _mobState.UpdateMobState(ent);
+        _mobState.UpdateMobState(ent);
     }
 
     public void OnAfterBrainDamageChanged(Entity<BrainDamageThresholdsComponent?> ent, Entity<DamageableOrganComponent, OxygenatableOrganComponent> organ)
@@ -106,13 +106,12 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
         RaiseLocalEvent(ent, ref overlays, true);
     }
 
-    /*
-    CURSE YOU SCAR CURSE YOU!!!! https://forum.spacestation14.com/t/fix-mobstate-ling-bug-45477/28268
+
     private void OnUpdateMobState(Entity<BrainDamageThresholdsComponent> ent, ref UpdateMobStateEvent args)
     {
         args.State = ThresholdHelpers.Max(ent.Comp.CurrentState, args.State);
 
         var overlays = new PotentiallyUpdateDamageOverlayEvent(ent);
         RaiseLocalEvent(ent, ref overlays, true);
-    }*/
+    }
 }
