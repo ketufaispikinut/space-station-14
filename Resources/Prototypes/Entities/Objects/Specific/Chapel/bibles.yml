@@ -61,6 +61,13 @@
   - type: StealTarget
     stealGroup:
     - Bible
+  - type: RitualTool
+    ritualCircleDoAfterLength: 5
+    ritualCircle: RitualCircleNT
+    ritualCircleVerb: bible-draw-circle-verb
+    ritualVerb: bible-ritual-verb
+    rituals:
+    - RitualBibleRemilia
 
 - type: entity
   parent: [Bible, BaseSyndicateContraband]

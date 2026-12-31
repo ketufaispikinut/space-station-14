@@ -1,0 +1,45 @@
+# chaplain ritual circles
+
+- type: entity
+  name: ritual circle
+  description: NT-approved magicks
+  id: RitualCircleNT
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Chapel/circles.rsi
+    state: nt
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: TrayScanReveal
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.8
+        density: 5
+        mask:
+        - LowImpassable
+        layer:
+        - DoorPassable
+  - type: Destructible
+    generateOverkillThreshold: false
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Damageable
+    damageModifierSet: ThreadMod
+  - type: Injurable
+
+# rituals
+
+- type: ritual
+  name: Summon Remilia
+  description: Summons your familiar. Needs a fruit.
+  id: RitualBibleRemilia
